@@ -1,26 +1,50 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { CtaWhatsapp } from "./CtaWhatsapp";
 import { SocialLinks } from "./SocialLinks";
+import { FaixaDescobertas } from "./FaixaDescobertas";
+import { LinkDescobertas } from "./LinkDescobertas";
 import { clinica } from "@/content/clinica";
+import { descobertas } from "@/content/descobertas";
+
+// "Descobertas" é um site à parte: usa LinkDescobertas (abre em nova aba).
+const DESCOBERTAS = "descobertas";
 
 const navegacao = [
   { rotulo: "Terapias", href: "/#terapias" },
   { rotulo: "A abordagem", href: "/parapsicologia-clinica" },
   { rotulo: "Sobre", href: "/sobre" },
   { rotulo: "Quizes", href: "/quizes" },
+  ...(descobertas.mostrarNoMenu
+    ? [{ rotulo: descobertas.rotulo, href: DESCOBERTAS }]
+    : []),
   { rotulo: "Mensagem do dia", href: "/#capsula" },
   { rotulo: "Contato", href: "/contato" },
 ];
+
+const ITEM_PC =
+  "text-sm text-[var(--color-ink)] transition-colors hover:text-[var(--color-amethyst)]";
+const ITEM_CELULAR =
+  "border-b border-[var(--color-dawn-line)] py-4 font-display text-2xl text-[var(--color-twilight)]";
 
 export function Header() {
   const [aberto, setAberto] = useState(false);
   const [rolou, setRolou] = useState(false);
   const pathname = usePathname();
+  const cabecalho = useRef<HTMLElement>(null);
+  // Onde começa o menu do celular: logo abaixo do cabeçalho, que desce
+  // quando a faixa das Descobertas está à vista.
+  const [topoMenu, setTopoMenu] = useState(80);
+
+  function alternarMenu() {
+    if (!aberto && cabecalho.current)
+      setTopoMenu(cabecalho.current.getBoundingClientRect().bottom);
+    setAberto(!aberto);
+  }
 
   /*
     Faz o clique no menu SEMPRE levar ao destino, mesmo quando a
@@ -64,7 +88,11 @@ export function Header() {
 
   return (
     <>
+      {descobertas.mostrarFaixa && pathname === "/" && (
+        <FaixaDescobertas aoFechar={(altura) => setTopoMenu((t) => t - altura)} />
+      )}
       <header
+        ref={cabecalho}
         className={`sticky top-0 z-50 transition-colors duration-300 ${
           rolou
             ? "bg-[var(--color-dawn)]/90 backdrop-blur-md border-b border-[var(--color-dawn-line)]"
@@ -91,16 +119,22 @@ export function Header() {
 
           {/* Navegação — computador (telas largas) */}
           <nav className="hidden items-center gap-6 xl:flex">
-            {navegacao.map((item) => (
-              <Link
-                key={item.href}
-                href={item.href}
-                onClick={(e) => aoClicarNavegacao(e, item.href)}
-                className="text-sm text-[var(--color-ink)] transition-colors hover:text-[var(--color-amethyst)]"
-              >
-                {item.rotulo}
-              </Link>
-            ))}
+            {navegacao.map((item) =>
+              item.href === DESCOBERTAS ? (
+                <LinkDescobertas key={item.href} origem="menu" className={ITEM_PC}>
+                  {item.rotulo}
+                </LinkDescobertas>
+              ) : (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  onClick={(e) => aoClicarNavegacao(e, item.href)}
+                  className={ITEM_PC}
+                >
+                  {item.rotulo}
+                </Link>
+              ),
+            )}
             <span className="h-5 w-px bg-[var(--color-dawn-line)]" aria-hidden="true" />
             <SocialLinks colorido tamanho={30} />
             <CtaWhatsapp origem="header" variante="whatsapp" className="px-5 py-2.5 text-sm">
@@ -111,7 +145,7 @@ export function Header() {
           {/* Botão do menu — celular */}
           <button
             type="button"
-            onClick={() => setAberto((v) => !v)}
+            onClick={alternarMenu}
             className="flex h-11 items-center gap-2 rounded-full px-2 text-[var(--color-twilight)] xl:hidden"
             aria-label={aberto ? "Fechar menu" : "Abrir menu"}
             aria-expanded={aberto}
@@ -145,18 +179,32 @@ export function Header() {
         cobre a tela inteira corretamente.
       */}
       {aberto && (
-        <div className="fixed inset-0 top-[80px] z-[45] overflow-y-auto bg-[var(--color-dawn)] px-5 py-8 xl:hidden">
+        <div
+          className="fixed inset-0 z-[45] overflow-y-auto bg-[var(--color-dawn)] px-5 py-8 xl:hidden"
+          style={{ top: topoMenu }}
+        >
           <nav className="flex flex-col gap-1">
-            {navegacao.map((item) => (
-              <Link
-                key={item.href}
-                href={item.href}
-                onClick={(e) => aoClicarNavegacao(e, item.href)}
-                className="border-b border-[var(--color-dawn-line)] py-4 font-display text-2xl text-[var(--color-twilight)]"
-              >
-                {item.rotulo}
-              </Link>
-            ))}
+            {navegacao.map((item) =>
+              item.href === DESCOBERTAS ? (
+                <LinkDescobertas
+                  key={item.href}
+                  origem="menu"
+                  onClick={() => setAberto(false)}
+                  className={ITEM_CELULAR}
+                >
+                  {item.rotulo}
+                </LinkDescobertas>
+              ) : (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  onClick={(e) => aoClicarNavegacao(e, item.href)}
+                  className={ITEM_CELULAR}
+                >
+                  {item.rotulo}
+                </Link>
+              ),
+            )}
           </nav>
           <div className="mt-8">
             <CtaWhatsapp origem="menu_celular" variante="whatsapp" className="w-full">

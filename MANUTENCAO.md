@@ -154,6 +154,10 @@ já preenchido — se a pessoa desistir de mandar, o contato se perde.
     contato confirmado: a pessoa ainda precisa tocar em Enviar lá.
   - `envio_formulario`: contato GRAVADO na planilha (só existe quando a
     planilha estiver ligada; hoje nunca acontece).
+  - `descobertas_faixa` / `descobertas_menu` / `descobertas_rodape`:
+    clicou para ir às Descobertas (pela faixa colorida, pelo menu ou
+    pelo rodapé). O que a pessoa faz lá aparece no painel das
+    Descobertas, que é do Marco.
   - Não some os "Smart Events" automáticos do Clarity (formulário,
     cliques) a estes, como se fossem contatos a mais.
   - `quiz_concluido`, `autoteste_concluido`, `autoteste_compartilhado`.

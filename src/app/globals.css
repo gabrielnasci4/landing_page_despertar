@@ -171,3 +171,51 @@ section[id] {
     transparent
   );
 }
+
+/*
+  Faixa "Descobertas" (topo da página inicial). Duas camadas de cor: a
+  de cima aparece e some, e o botão acende junto. Só mexe em opacidade e
+  escala, que são leves para o celular. O texto branco mantém contraste
+  acima de 4,5:1 em todas as cores.
+*/
+.faixa-descobertas {
+  background: linear-gradient(100deg, #24709c, #7a3fb0 45%, #b5376f 82%, #c2452f);
+}
+.faixa-descobertas::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  background: linear-gradient(100deg, #7a3fb0, #b5376f 30%, #c2452f 62%, #b5560f);
+}
+.faixa-descobertas-botao {
+  background: #ffd27a;
+}
+.faixa-descobertas-botao::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  opacity: 0;
+  background: #fff;
+  box-shadow: 0 0 22px rgb(255 255 255 / 0.6);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .faixa-descobertas::before,
+  .faixa-descobertas-botao::before {
+    animation: faixa-pisca 1.2s ease-in-out infinite;
+  }
+  .faixa-descobertas-botao {
+    animation: faixa-botao 1.2s ease-in-out infinite;
+  }
+}
+@keyframes faixa-pisca {
+  50% {
+    opacity: 1;
+  }
+}
+@keyframes faixa-botao {
+  50% {
+    transform: scale(1.06);
+  }
+}

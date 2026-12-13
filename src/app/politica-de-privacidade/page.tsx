@@ -1,4 +1,5 @@
 import { clinica } from "@/content/clinica";
+import { descobertas } from "@/content/descobertas";
 import { ferramentasAtivas } from "@/lib/ferramentas";
 import { metadadosPagina } from "@/lib/seo";
 
@@ -9,7 +10,7 @@ import { metadadosPagina } from "@/lib/seo";
   planilha de contatos) se atualizam SOZINHAS conforme o que está ligado
   no site — veja src/lib/ferramentas.ts. A data, não: ela é manual.
 */
-const ULTIMA_ATUALIZACAO = "setembro de 2026";
+const ULTIMA_ATUALIZACAO = "dezembro de 2026";
 
 export const metadata = metadadosPagina({
   titulo: "Política de Privacidade",
@@ -84,6 +85,22 @@ export default function PoliticaPage() {
             como o site é usado, e, com o seu consentimento, por meio de cookies
             (veja o item 5).
           </p>
+          {descobertas.mostrarNoMenu && (
+            <p className="mt-3">
+              As {descobertas.rotulo}, com testes e práticas de
+              autoconhecimento, ficam em um endereço próprio e têm regras
+              próprias, explicadas em{" "}
+              <a
+                href={descobertas.urlPrivacidade}
+                target="_blank"
+                rel="noopener"
+                className="text-[var(--color-amethyst)] underline"
+              >
+                Como cuidamos dos seus dados
+              </a>
+              .
+            </p>
+          )}
         </section>
 
         <section>

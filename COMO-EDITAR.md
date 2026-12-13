@@ -12,8 +12,8 @@ adicionar depoimentos e mudar fotos sozinho.
 
 ## Onde tudo fica
 
-Todo o texto do site está numa pasta chamada **`src/content`**. São 5
-arquivos, cada um com uma parte do conteúdo:
+Todo o texto do site está numa pasta chamada **`src/content`**. Cada
+arquivo tem uma parte do conteúdo. Os principais:
 
 | Arquivo | O que você muda ali |
 |---|---|
@@ -21,6 +21,7 @@ arquivos, cada um com uma parte do conteúdo:
 | `terapias.ts` | As 9 terapias (textos, benefícios, dúvidas) |
 | `depoimentos.ts` | Depoimentos de clientes |
 | `faq.ts` | Perguntas frequentes |
+| `descobertas.ts` | A faixa colorida da página inicial e o item "Descobertas" do menu |
 | `quiz.ts` | As perguntas do teste "qual terapia é ideal para você" |
 
 ---
@@ -78,6 +79,12 @@ No arquivo `depoimentos.ts`:
 2. Onde hoje aparece um bloco cinza escrito "Foto...", é só informar o
    caminho da imagem. O Gabriel deixa isso pronto — depois você só troca
    o arquivo com o mesmo nome.
+
+### Mudar ou esconder a faixa colorida das Descobertas
+No arquivo `descobertas.ts`:
+- Para mudar o texto, edite `textoCelular` e `textoComputador`.
+- Para esconder a faixa, troque `mostrarFaixa: true` por `false`. O item
+  do menu continua.
 
 ### Ligar ou desligar seções
 No fim do `clinica.ts` existe um bloco `funcionalidades`:

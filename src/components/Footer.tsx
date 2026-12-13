@@ -2,9 +2,11 @@ import Link from "next/link";
 import Image from "next/image";
 import { clinica } from "@/content/clinica";
 import { terapias } from "@/content/terapias";
+import { descobertas } from "@/content/descobertas";
 import { temEndereco, enderecoLinha, pendente } from "@/lib/site";
 import { linkWhatsApp } from "@/lib/whatsapp";
 import { SocialLinks } from "./SocialLinks";
+import { LinkDescobertas } from "./LinkDescobertas";
 
 export function Footer() {
   const ano = new Date().getFullYear();
@@ -70,6 +72,16 @@ export function Footer() {
                 </Link>
               </li>
             ))}
+            {descobertas.mostrarNoMenu && (
+              <li>
+                <LinkDescobertas
+                  origem="rodape"
+                  className="text-[var(--color-dawn)]/70 transition-colors hover:text-white"
+                >
+                  {descobertas.rotulo}
+                </LinkDescobertas>
+              </li>
+            )}
           </ul>
         </div>
 
