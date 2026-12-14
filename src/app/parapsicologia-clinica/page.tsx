@@ -170,8 +170,8 @@ export default function ParapsicologiaPage() {
           {clinica.profissional.nome} é parapsicólogo clínico em{" "}
           {clinica.endereco.cidade} e conduz os atendimentos da{" "}
           {clinica.nomeExtenso}. Tem pós-graduação e qualificação profissional em
-          Parapsicologia, além de formações em PNL e Reiki. Seu compromisso é
-          oferecer um espaço seguro, sigiloso e sem julgamentos, onde cada
+          Parapsicologia, além de formações em Hipnose Clínica, PNL e Reiki. Seu
+          compromisso é oferecer um espaço seguro, sigiloso e sem julgamentos, onde cada
           história é recebida com respeito.
         </p>
         <Link

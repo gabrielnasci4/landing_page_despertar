@@ -42,6 +42,11 @@ export const formacao: Certificacao[] = [
     curso: "Qualificação Profissional em Parapsicologia",
     instituicao: "Instituto de Parapsicologia e Ciências Mentais de Joinville",
   },
+  // Joinville, 28 e 29/11/2026, 30h. O certificado traz as duas marcas.
+  {
+    curso: "Formação Internacional em Hipnose Clínica",
+    instituicao: ["Instituto Lucas Naves", "International Mind Training Academy"],
+  },
   {
     curso: "Practitioner em PNL (Programação Neurolinguística)",
     instituicao: "Instituto de Parapsicologia e Ciências Mentais de Joinville",
