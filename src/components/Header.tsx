@@ -88,9 +88,7 @@ export function Header() {
 
   return (
     <>
-      {descobertas.mostrarFaixa && pathname === "/" && (
-        <FaixaDescobertas aoFechar={(altura) => setTopoMenu((t) => t - altura)} />
-      )}
+      {descobertas.mostrarFaixa && pathname === "/" && <FaixaDescobertas />}
       <header
         ref={cabecalho}
         className={`sticky top-0 z-50 transition-colors duration-300 ${
